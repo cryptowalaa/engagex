@@ -109,26 +109,33 @@ export function ProfileShareCard({ user, isOpen, onClose, type }: ProfileShareCa
     ctx.lineTo(CARD_WIDTH, 80)
     ctx.stroke()
 
-    // Brand Icon
+    // ========== FIXED: EngageZ Logo Icon (Diamond Shape) ==========
     const iconX = 60
     const iconY = 18
     const iconSize = 44
     
+    // Glow effect
     ctx.shadowColor = 'rgba(0,255,224,0.4)'
     ctx.shadowBlur = 30
+    
+    // Diamond shape background
     const iconGrad = ctx.createLinearGradient(iconX, iconY, iconX + iconSize, iconY + iconSize)
     iconGrad.addColorStop(0, '#00FFE0')
     iconGrad.addColorStop(1, '#FF2E63')
-    ctx.fillStyle = iconGrad
-    roundRect(ctx, iconX, iconY, iconSize, iconSize, 12)
-    ctx.fill()
-    ctx.shadowBlur = 0
     
-    ctx.fillStyle = '#000'
-    ctx.font = '900 24px Inter, system-ui'
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-    ctx.fillText('E', iconX + iconSize/2, iconY + iconSize/2 + 2)
+    ctx.save()
+    ctx.translate(iconX + iconSize/2, iconY + iconSize/2)
+    ctx.beginPath()
+    ctx.moveTo(0, -iconSize/2)
+    ctx.lineTo(iconSize/2, 0)
+    ctx.lineTo(0, iconSize/2)
+    ctx.lineTo(-iconSize/2, 0)
+    ctx.closePath()
+    ctx.fillStyle = iconGrad
+    ctx.fill()
+    ctx.restore()
+    
+    ctx.shadowBlur = 0
 
     // Brand Text
     ctx.fillStyle = '#fff'
@@ -178,11 +185,12 @@ export function ProfileShareCard({ user, isOpen, onClose, type }: ProfileShareCa
     ctx.lineTo(140, CARD_HEIGHT - 180)
     ctx.stroke()
 
-    // Avatar
+    // ========== AVATAR SECTION ==========
     const avatarX = 110
     const avatarY = 170
     const avatarSize = 200
 
+    // Avatar glow
     ctx.shadowColor = 'rgba(0,255,224,0.4)'
     ctx.shadowBlur = 40
     const glowGrad = ctx.createRadialGradient(
@@ -198,6 +206,7 @@ export function ProfileShareCard({ user, isOpen, onClose, type }: ProfileShareCa
     ctx.fill()
     ctx.shadowBlur = 0
 
+    // Avatar ring
     const ringGrad = ctx.createLinearGradient(avatarX, avatarY, avatarX + avatarSize, avatarY + avatarSize)
     ringGrad.addColorStop(0, '#00FFE0')
     ringGrad.addColorStop(0.5, '#FF2E63')
@@ -207,11 +216,13 @@ export function ProfileShareCard({ user, isOpen, onClose, type }: ProfileShareCa
     ctx.arc(avatarX + avatarSize/2, avatarY + avatarSize/2, avatarSize/2, 0, Math.PI * 2)
     ctx.fill()
 
+    // Inner dark circle
     ctx.beginPath()
     ctx.arc(avatarX + avatarSize/2, avatarY + avatarSize/2, avatarSize/2 - 4, 0, Math.PI * 2)
     ctx.fillStyle = '#0a0a12'
     ctx.fill()
 
+    // Avatar initial
     ctx.fillStyle = '#fff'
     ctx.font = '800 80px Inter, system-ui'
     ctx.textAlign = 'center'
@@ -219,6 +230,7 @@ export function ProfileShareCard({ user, isOpen, onClose, type }: ProfileShareCa
     const initial = user.username?.[0]?.toUpperCase() || 'C'
     ctx.fillText(initial, avatarX + avatarSize/2, avatarY + avatarSize/2)
 
+    // Load avatar image if exists
     if (user.avatar_url) {
       try {
         const img = new Image()
@@ -257,16 +269,18 @@ export function ProfileShareCard({ user, isOpen, onClose, type }: ProfileShareCa
     ctx.font = '800 18px Inter, system-ui'
     ctx.fillText(`#${user.rank || 1}`, rankX, rankY + rankH/2 + 2)
 
-    // Info Section
+    // ========== INFO SECTION ==========
     const infoX = 360
     const infoY = 170
 
+    // Username
     ctx.fillStyle = '#fff'
     ctx.font = '900 64px Inter, system-ui'
     ctx.textAlign = 'left'
     ctx.textBaseline = 'alphabetic'
     ctx.fillText(user.username || 'Anonymous', infoX, infoY + 50)
 
+    // Wallet with dot
     ctx.fillStyle = '#00FFE0'
     ctx.font = '18px SF Mono, monospace'
     ctx.fillText(shortenAddress(user.wallet_address, 12), infoX + 20, infoY + 85)
@@ -306,7 +320,7 @@ export function ProfileShareCard({ user, isOpen, onClose, type }: ProfileShareCa
     ctx.font = '700 18px Inter, system-ui'
     ctx.fillText(ach.text.split(' ').slice(1).join(' '), infoX + 55, achY + achH/2 + 2)
 
-    // Stats Grid
+    // ========== STATS GRID ==========
     const statsY = 420
     const stats = type === 'creator' 
       ? [
@@ -362,7 +376,7 @@ export function ProfileShareCard({ user, isOpen, onClose, type }: ProfileShareCa
       ctx.fillText(stat.sub, x + 24, statsY + 105)
     })
 
-    // Bottom Bar
+    // ========== BOTTOM BAR ==========
     const bottomY = CARD_HEIGHT - 40
     
     const bottomGrad = ctx.createLinearGradient(0, CARD_HEIGHT - 80, 0, CARD_HEIGHT)
@@ -543,7 +557,7 @@ export function ProfileShareCard({ user, isOpen, onClose, type }: ProfileShareCa
                 <p className="text-[#FF2E63] font-black text-2xl">{(user?.followers_count || 0).toLocaleString()}</p>
                 <p className="text-gray-500 text-xs uppercase">Followers</p>
               </div>
-              <div className="p-4 rounded-xl bg-gradient-to-br from-[#0a0a12] to-[#12121a] border border-[#9b59b6]/20">
+              <div classNamep-4 rounded-xl bg-gradient-to-br from-[#0a0a12] to-[#12121a] border border-[#9b59b6]/20">
                 <p className="text-[#9b59b6] font-black text-2xl">{(user?.submissions_count || 0).toLocaleString()}</p>
                 <p className="text-gray-500 text-xs uppercase">Submissions</p>
               </div>
